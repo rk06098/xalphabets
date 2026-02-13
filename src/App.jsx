@@ -12,13 +12,15 @@ export default function App() {
   const addKey=(alphabet)=>{
     setText(prev=>prev+alphabet)
   }
+  
+  
   return (
     <div className="outerdiv">
      <h1>Alphabet Buttons</h1>
      <p>Click letters (or use your keyboard) to build text.</p>
-     <input type="text" value={text} placeholder="Your text will appear here..." className="output" 
-         onChange={e=>setText(e.target.value)}
-     />
+     <div className="output">
+        {text || "Your text will appear here..."}
+     </div>
      <br />
      <div className="backspace-wrapper">
         <button className="backspace" onClick={backspace}>Backspace</button>
